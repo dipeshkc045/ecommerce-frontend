@@ -55,7 +55,7 @@
   --color-stone-200: #dcd8ce;
   --color-stone-300: #c2bdb1;
   --color-stone-400: #9c9789;
-  --color-stone-500: #78736a;
+  --color-stone-500: #6c675e;
   --color-stone-600: #5c5850;
   --color-stone-700: #45423c;
   --color-stone-800: #2d2b27;
@@ -153,13 +153,13 @@
 
   --fg-primary: var(--color-stone-900);
   --fg-secondary: var(--color-stone-600);
-  --fg-tertiary: var(--color-stone-500);   /* only on surface-page and surface-raised (contrast) */
+  --fg-tertiary: var(--color-stone-500);   /* 4.6:1 even on surface-muted (UX-14) */
   --fg-on-brand: var(--color-stone-0);
   --fg-link: var(--color-himal-600);
   --fg-disabled: var(--color-stone-400);
 
   --line-default: var(--color-stone-200);
-  --line-strong: var(--color-stone-500);   /* inputs: 4.7:1 on white */
+  --line-strong: var(--color-stone-500);   /* inputs: 5.6:1 on white */
   --line-focus: var(--color-himal-500);
 
   --brand-primary: var(--color-himal-700);
