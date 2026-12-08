@@ -1,4 +1,3 @@
-@use '@angular/material' as mat;
 @use 'scss/section' as *;
 @use 'scss/mixins' as *;
 @use 'scss/animations' as *;
@@ -20,22 +19,7 @@
 @use 'scss/themes/electronics';
 @use 'scss/themes/fashion';
 
-// ─── Angular Material Theme ─────────────────────────────────────────
-@include mat.core();
-
-$primary:   mat.m2-define-palette(mat.$m2-indigo-palette, 500, 300, 700);
-$secondary: mat.m2-define-palette(mat.$m2-orange-palette, 500, 300, 700);
-
-$theme: mat.m2-define-light-theme((
-  color: (
-    primary: $primary,
-    accent:  $secondary
-  ),
-  density: 0
-));
-
 html {
-  @include mat.all-component-themes($theme);
   color-scheme: light;
 }
 
