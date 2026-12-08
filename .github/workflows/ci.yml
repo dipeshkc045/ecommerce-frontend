@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [ecom_dev_v0]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The check is named "build", as in ecommerce-platform: merge only on green.
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      # Same major version as the Dockerfile, so CI and the deployed image agree.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint styles and run unit tests
+        run: npm test -- --watch=false
+
+      - name: Production build (browser and server rendering)
+        run: npm run build
