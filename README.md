@@ -36,7 +36,8 @@ ng build
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
-## Running the built app (Docker, Vercel, any Node host)
+## Running the built app (Docker or any Node host)
+nAutomatic Vercel deployments are turned off in `vercel.json`: they never succeeded, and the `build` check is the gate.
 
 `node dist/ecommerce-web/server/server.mjs` serves the pages and forwards the browser's API calls (`/web/...`) to
 commerce-core, so the browser only ever talks to this site and no CORS is needed. Set:
