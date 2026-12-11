@@ -1,4 +1,4 @@
-import { Injectable, PLATFORM_ID, computed, inject, signal } from '@angular/core';
+import { Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
@@ -7,26 +7,6 @@ import { Breadcrumb } from '../models/breadcrumb.model';
 import { AppNotification } from '../models/notification.model';
 
 export type LayoutMode = 'public' | 'customer' | 'admin' | 'auth' | 'error';
-export type ThemePreset = 'light' | 'dark' | 'luxury' | 'electronics' | 'fashion';
-
-/** @deprecated Use ThemePreset */
-export type ThemeMode = ThemePreset;
-
-export const THEME_PRESETS: ThemePreset[] = [
-  'light',
-  'dark',
-  'luxury',
-  'electronics',
-  'fashion',
-];
-
-export const THEME_LABELS: Record<ThemePreset, string> = {
-  light: 'Light',
-  dark: 'Dark',
-  luxury: 'Luxury',
-  electronics: 'Electronics',
-  fashion: 'Fashion',
-};
 export type PageWidth = 'default' | 'wide' | 'narrow' | 'full';
 
 @Injectable({ providedIn: 'root' })
@@ -52,19 +32,6 @@ export class LayoutService {
   // ── Breadcrumbs
   private readonly _breadcrumbs = signal<Breadcrumb[]>([]);
   readonly breadcrumbs = this._breadcrumbs.asReadonly();
-
-  // ── Theme
-  private readonly _theme = signal<ThemePreset>(
-    this.isBrowser
-      ? (localStorage.getItem('ecommerce.theme') as ThemePreset | null) ?? 'light'
-      : 'light'
-  );
-  readonly theme = this._theme.asReadonly();
-  readonly themeLabel = computed(() => THEME_LABELS[this._theme()]);
-  readonly isDark = computed(() => {
-    const preset = this._theme();
-    return preset === 'dark' || preset === 'electronics';
-  });
 
   // ── Loading
   private readonly _loading = signal<boolean>(false);
@@ -136,40 +103,6 @@ export class LayoutService {
 
   setBreadcrumbs(crumbs: Breadcrumb[]): void {
     this._breadcrumbs.set(crumbs);
-  }
-
-  // ─────────────────────────────────────────────────────────────────
-  // Theme Methods
-  // ─────────────────────────────────────────────────────────────────
-
-  setTheme(theme: ThemePreset): void {
-    this._theme.set(theme);
-    if (this.isBrowser) {
-      document.documentElement.setAttribute('data-theme', theme);
-      document.documentElement.style.colorScheme =
-        theme === 'dark' || theme === 'electronics' ? 'dark' : 'light';
-      localStorage.setItem('ecommerce.theme', theme);
-    }
-  }
-
-  cycleTheme(): void {
-    const current = this._theme();
-    const index = THEME_PRESETS.indexOf(current);
-    const next = THEME_PRESETS[(index + 1) % THEME_PRESETS.length];
-    this.setTheme(next);
-  }
-
-  toggleTheme(): void {
-    this.cycleTheme();
-  }
-
-  initTheme(): void {
-    if (this.isBrowser) {
-      const saved = localStorage.getItem('ecommerce.theme') as ThemePreset | null;
-      const preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      const theme = saved && THEME_PRESETS.includes(saved) ? saved : preferred;
-      this.setTheme(theme);
-    }
   }
 
   // ─────────────────────────────────────────────────────────────────

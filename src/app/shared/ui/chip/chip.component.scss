@@ -4,22 +4,22 @@
   gap: 6px;
   height: 30px;
   padding: 0 12px;
-  border-radius: var(--radius-full);
-  font-size: var(--text-xs);
+  border-radius: 9999px;
+  font-size: var(--text-caption);
   font-weight: 500;
   cursor: default;
-  transition: background var(--transition-fast);
+  transition: background var(--motion-fast) var(--ease-standard);
 }
 
-:host.app-chip--default  {   background: var(--bg-surface-secondary);       color: var(--text-secondary); }
-:host.app-chip--accent   { background: var(--color-accent-light);  color: var(--color-accent); }
-:host.app-chip--success  { background: var(--color-success-light); color: var(--color-success); }
-:host.app-chip--warning  { background: var(--color-warning-light); color: var(--color-warning); }
-:host.app-chip--danger   { background: var(--color-danger-light);  color: var(--color-danger); }
+:host.app-chip--default  {   background: var(--surface-subtle);       color: var(--fg-secondary); }
+:host.app-chip--accent   { background: var(--brand-primary-subtle);  color: var(--brand-primary); }
+:host.app-chip--success  { background: var(--status-success-bg); color: var(--status-success); }
+:host.app-chip--warning  { background: var(--status-warning-bg); color: var(--status-warning); }
+:host.app-chip--danger   { background: var(--status-error-bg);  color: var(--status-error); }
 
 :host.app-chip--selected {
-  background: var(--color-primary);
-    color: var(--color-text-inverse);
+  background: var(--surface-inverse);
+    color: var(--fg-on-brand);
 }
 
 .chip-label { white-space: nowrap; }
@@ -36,7 +36,7 @@
   opacity: 0.6;
   color: inherit;
   padding: 0;
-  transition: opacity var(--transition-fast);
-  &:focus-visible { outline: none; box-shadow: var(--shadow-focus); border-radius: 50%; }
+  transition: opacity var(--motion-fast) var(--ease-standard);
+  &:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--brand-primary-subtle); border-radius: 50%; }
   &:hover { opacity: 1; }
 }

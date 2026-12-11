@@ -14,8 +14,8 @@
 
 .loader-ring {
   border-radius: 50%;
-  border: 3px solid var(--border-color);
-  border-top-color: var(--color-accent);
+  border: 3px solid var(--line-default);
+  border-top-color: var(--brand-primary);
   animation: spin 0.7s linear infinite;
 }
 
@@ -25,8 +25,8 @@
 .loader--xl .loader-ring { width: 64px; height: 64px; border-width: 4px; }
 
 .loader-text {
-  font-size: var(--text-sm);
-  color: var(--text-muted);
+  font-size: var(--text-body-sm);
+  color: var(--fg-tertiary);
   font-weight: 500;
 }
 

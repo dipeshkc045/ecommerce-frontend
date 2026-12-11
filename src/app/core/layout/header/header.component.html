@@ -16,20 +16,6 @@
     <div class="header-actions">
 
       <button
-        class="action-icon-btn theme-btn"
-        type="button"
-        [attr.aria-label]="'Current theme: {theme}. Click to change theme.' | t: { theme: (themeLabel() | t) }"
-        [title]="'Theme: {theme}' | t: { theme: (themeLabel() | t) }"
-        (click)="toggleTheme()"
-      >
-        @if (isDark()) {
-          <svg lucideSun width="20" height="20"></svg>
-        } @else {
-          <svg lucideMoon width="20" height="20"></svg>
-        }
-      </button>
-
-      <button
         class="action-icon-btn lang-btn"
         type="button"
         [attr.lang]="i18n.lang() === 'en' ? 'ne' : 'en'"

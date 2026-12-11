@@ -19,21 +19,21 @@
 }
 
 .breadcrumb-link {
-  font-size: var(--text-xs);
-  color: var(--text-muted);
-  font-weight: 500;
-  transition: color var(--transition-fast);
-  &:hover { color: var(--color-accent); }
+  font-size: var(--text-caption);
+  color: var(--fg-tertiary);
+  font-weight: var(--font-weight-normal);
+  transition: color var(--motion-fast) var(--ease-standard);
+  &:hover { color: var(--brand-primary); }
 }
 
 .breadcrumb-sep {
-  color: var(--text-disabled);
+  color: var(--fg-disabled);
   display: flex;
   align-items: center;
 }
 
 .breadcrumb-current {
-  font-size: var(--text-xs);
-  font-weight: 600;
-  color: var(--text-primary);
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-semibold);
+  color: var(--fg-primary);
 }

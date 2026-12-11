@@ -1,8 +1,10 @@
+@use '../../../../scss/layout' as layout;
+
 :host {
   position: fixed;
   bottom: 24px;
   right: 24px;
-  z-index: var(--z-toast);
+  z-index: layout.$z-toast;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -29,28 +31,28 @@
   gap: 12px;
   padding: 14px 16px;
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-overlay);
   border: 1px solid transparent;
-  background: var(--bg-surface);
+  background: var(--surface-raised);
   pointer-events: all;
   animation: toast-slide-in 250ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
 .toast--success {
-  border-color: var(--color-success);
-  .toast-icon { color: var(--color-success); }
+  border-color: var(--status-success);
+  .toast-icon { color: var(--status-success); }
 }
 .toast--error {
-  border-color: var(--color-danger);
-  .toast-icon { color: var(--color-danger); }
+  border-color: var(--status-error);
+  .toast-icon { color: var(--status-error); }
 }
 .toast--warning {
-  border-color: var(--color-warning);
-  .toast-icon { color: var(--color-warning); }
+  border-color: var(--status-warning);
+  .toast-icon { color: var(--status-warning); }
 }
 .toast--info {
-  border-color: var(--color-info);
-  .toast-icon { color: var(--color-info); }
+  border-color: var(--status-info);
+  .toast-icon { color: var(--status-info); }
 }
 
 .toast-icon {
@@ -61,14 +63,14 @@
 .toast-content { flex: 1; min-width: 0; }
 
 .toast-title {
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--text-primary);
+  font-size: var(--text-body-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--fg-primary);
 }
 
 .toast-message {
-  font-size: var(--text-xs);
-  color: var(--text-secondary);
+  font-size: var(--text-caption);
+  color: var(--fg-secondary);
   margin-top: 3px;
   line-height: 1.5;
 }
@@ -82,11 +84,11 @@
   height: 24px;
   border: none;
   background: none;
-  color: var(--text-muted);
+  color: var(--fg-tertiary);
   cursor: pointer;
   border-radius: 4px;
-  transition: background var(--transition-fast);
-  &:hover { background: var(--bg-surface-secondary); }
+  transition: background var(--motion-fast) var(--ease-standard);
+  &:hover { background: var(--surface-subtle); }
 }
 
 @keyframes toast-slide-in {

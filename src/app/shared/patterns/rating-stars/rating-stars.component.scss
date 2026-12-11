@@ -5,11 +5,11 @@
 
 .rating-stars__icon {
   fill: none;
-  stroke: var(--text-muted);
+  stroke: var(--fg-tertiary);
   stroke-width: 2;
 
   &--filled {
-    fill: var(--color-warning);
-    stroke: var(--color-warning);
+    fill: var(--status-warning);
+    stroke: var(--status-warning);
   }
 }

@@ -43,8 +43,23 @@ export class I18nService {
 
   constructor() {
     effect(() => {
-      this.document.documentElement.lang = this.lang(); // screen readers, hyphenation and the Nepali font rules
+      const lang = this.lang();
+      this.document.documentElement.lang = lang; // screen readers, hyphenation and the Nepali font rules
+      this.preloadDevanagariFont(lang); // Mukta's Devanagari subset is only fetched on a Nepali page (#163)
     });
+  }
+
+  /** Adds (once) the preload link for Mukta's Devanagari subset, but only once the page is actually Nepali. */
+  private preloadDevanagariFont(lang: Lang): void {
+    if (lang !== 'ne' || this.document.getElementById('font-preload-devanagari')) return;
+    const link = this.document.createElement('link');
+    link.id = 'font-preload-devanagari';
+    link.rel = 'preload';
+    link.as = 'font';
+    link.type = 'font/woff2';
+    link.href = '/fonts/mukta/mukta-devanagari-400-normal.woff2';
+    link.crossOrigin = 'anonymous';
+    this.document.head.appendChild(link);
   }
 
   set(lang: Lang): void {
