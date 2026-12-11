@@ -34,3 +34,9 @@ To try the whole flow: start commerce-core, payment-service and the Khalti simul
 - SSR: never touch `window`/`localStorage` without a platform check.
 - Every text the customer reads is `{{ 'English sentence' | t }}` (or a key kept in code and piped to `t` where shown) with its Nepali in `messages.ne.ts`; `i18n.spec.ts` fails for a missing or unused translation. Write the curly apostrophe (’), not a straight one, inside an English sentence in a template: a straight one breaks the expression. Show money with `| money`, counts with `| num`, dates with `| when`. Never keep language in a module-level variable: the server handles many visitors at once.
 - Fields bound with `ngModel` in OnPush components must be signals (`[ngModel]="x()" (ngModelChange)="x.set($event)"`), or the template will not update.
+
+## Merge rule
+
+Merge only when the `build` check is green. It is the GitHub Actions workflow in `.github/workflows/ci.yml`
+(style lint, unit tests, production build including server rendering), run on every pull request and on pushes to
+`ecom_dev_v0`. GitHub's free plan cannot require checks on a private repository, so look before you merge.
