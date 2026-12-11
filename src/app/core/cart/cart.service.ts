@@ -29,10 +29,18 @@ export class CartService {
   constructor() {
     if (this.isBrowser) {
       this.auth.ensureLoaded(); // know who is signed in before the first read, so a customer never asks for a guest cart
+      // Decide merge-or-load for the current session right now, synchronously: this constructor runs (DI resolves
+      // this service) before any component's own ngOnInit, so `this.merging` is already set by the time a page
+      // calls load() for the first time. Deferring this decision into effect() below would race load() against the
+      // scheduled first run of the effect, letting a plain GET /cart overwrite a concurrent POST /cart/merge.
+      let signedIn = this.auth.isLoggedIn();
+      (signedIn ? this.merge() : this.load()).subscribe({ error: () => undefined });
       // Signing in merges the guest cart into the customer's; signing out shows the (now empty) guest cart.
       effect(() => {
-        const signedIn = this.auth.isLoggedIn();
+        const nowSignedIn = this.auth.isLoggedIn();
         untracked(() => {
+          if (nowSignedIn === signedIn) return;
+          signedIn = nowSignedIn;
           this.state.set(null);
           (signedIn ? this.merge() : this.load()).subscribe({ error: () => undefined });
         });
