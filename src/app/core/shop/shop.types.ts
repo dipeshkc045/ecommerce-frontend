@@ -18,6 +18,27 @@ export interface Sku {
   purchasable: boolean;
 }
 
+export interface BrandRef {
+  brand_id: string;
+  name: string;
+  slug: string;
+}
+
+export interface CategoryRef {
+  category_id: string;
+  name: string;
+  slug: string;
+}
+
+/** A catalog attribute already resolved to display text (ecommerce-platform #33), e.g. "Material: Cashmere". */
+export interface AttributeValue {
+  code: string;
+  label: string;
+  unit: string | null;
+  value: unknown;
+  display: string[];
+}
+
 export interface Product {
   id: string;
   name: string;
@@ -25,6 +46,12 @@ export interface Product {
   skus: Sku[];
   /** Display order, the main image first. A product list carries only the main image. */
   images?: ProductImage[];
+  brand?: BrandRef | null;
+  /** Root first, this product's own category last. Only the detail call sends it. */
+  category_path?: CategoryRef[];
+  attributes?: AttributeValue[];
+  /** This product's address in each language, e.g. `{ en: "dhaka-topi", ne: "...": }` (#164). */
+  slugs?: Record<string, string>;
 }
 
 /** One `<source>` of a `<picture>`: a format (best first) and a ready srcset in the allowed widths. */

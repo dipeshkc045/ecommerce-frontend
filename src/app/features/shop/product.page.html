@@ -1,0 +1,245 @@
+<div class="wrap product-page">
+  @if (error()) {
+    <p class="notice notice--error" role="alert">{{ error() | t }}</p>
+  } @else if (notFound()) {
+    <section class="not-found">
+      <svg lucideSearchX size="40" aria-hidden="true"></svg>
+      <h1>{{ 'This product isn’t available any more' | t }}</h1>
+      <p>{{ 'It may have been removed or replaced.' | t }}</p>
+      <a class="btn" routerLink="/products">{{ 'See all products' | t }}</a>
+    </section>
+  } @else if (product(); as p) {
+    @if (p.category_path?.length) {
+      <nav class="crumbs" [attr.aria-label]="'Breadcrumb' | t">
+        <a routerLink="/">{{ 'Home' | t }}</a>
+        @for (c of p.category_path; track c.category_id) {
+          <svg lucideChevronRight size="14" aria-hidden="true"></svg>
+          <a routerLink="/search" [queryParams]="{ q: c.name }">{{ c.name }}</a>
+        }
+      </nav>
+    }
+
+    <article class="layout">
+      <div class="gallery">
+        <button type="button" class="photo" [attr.aria-label]="'Show full-screen photos' | t" (click)="openViewer(shownIndex())">
+          <app-product-picture [image]="shown()" sizes="(max-width: 767px) 100vw, 560px" [eager]="true" />
+          @if (stockState() === 'out') {
+            <span class="photo-badge">{{ 'Out of stock' | t }}</span>
+          }
+          @if (images().length > 1) {
+            <span class="counter">{{ shownIndex() + 1 | num }} / {{ images().length | num }}</span>
+          }
+        </button>
+        @if (selected(); as s) {
+          <button type="button" class="heart" [attr.aria-pressed]="wishlist.saved().has(s.sku_id)"
+            [attr.aria-label]="'Save {name} to favourites' | t: { name: p.name }" (click)="wishlist.toggle(s.sku_id)">
+            <svg lucideHeart size="22" aria-hidden="true"></svg>
+          </button>
+        }
+        @if (images().length > 1) {
+          <ul class="thumbs" [attr.aria-label]="'More images' | t">
+            @for (img of images(); track img.src; let i = $index) {
+              <li>
+                <button type="button" class="thumb" [class.thumb--on]="i === shownIndex()"
+                  [attr.aria-label]="'Show image {n}: {alt}' | t: { n: (i + 1 | num), alt: img.alt }"
+                  [attr.aria-pressed]="i === shownIndex()" (click)="shownIndex.set(i)">
+                  <app-product-picture [image]="img" sizes="72px" />
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+
+      <div class="info">
+        @if (p.brand; as b) {
+          <a class="brand" routerLink="/search" [queryParams]="{ q: b.name }">{{ b.name }}</a>
+        }
+        <h1>{{ p.name }}</h1>
+
+        @if (selected(); as s) {
+          <p class="price-row">
+            <span class="price">{{ displayedPrice() ? (displayedPrice() | money) : ('Price not set' | t) }}</span>
+            @if (s.compare_at) { <s class="was">{{ s.compare_at | money }}</s> }
+            @if (off(); as pct) { <span class="deal">{{ 'Deal −{n}%' | t: { n: (pct | num) } }}</span> }
+          </p>
+          <p class="meta-row">
+            <span class="muted">{{ 'Price includes {n}% VAT' | t: { n: (13 | num) } }}</span>
+            <span class="stock" [class.stock--low]="stockState() === 'low'" [class.stock--out]="stockState() === 'out'">
+              @switch (stockState()) {
+                @case ('ok') { <svg lucideCircleCheck size="16" aria-hidden="true"></svg> }
+                @case ('low') { <svg lucideTriangleAlert size="16" aria-hidden="true"></svg> }
+              }
+              {{ badge()?.label | t }}
+            </span>
+          </p>
+          <p class="payment-line">{{ 'Cash on delivery, or pay with Khalti' | t }}</p>
+
+          @if (priceOverride(); as changed) {
+            <p class="notice notice--warn" role="status">
+              <svg lucideTriangleAlert size="18" aria-hidden="true"></svg>
+              {{ 'The price changed to {price} since you opened this page. This is the price you’ll pay.' | t: { price: (changed.price | money) } }}
+            </p>
+          }
+
+          @if (hasOptions()) {
+            <fieldset class="options">
+              <legend>{{ 'Option' | t }}: {{ s.option || s.sku_code }}</legend>
+              <div class="chips" role="radiogroup">
+                @for (o of p.skus; track o.sku_id) {
+                  <button type="button" class="chip" [class.chip--on]="o.sku_id === s.sku_id"
+                    [disabled]="!o.purchasable || o.availability === 'OUT_OF_STOCK'"
+                    [attr.aria-pressed]="o.sku_id === s.sku_id" (click)="select(o.sku_id)">
+                    @if (o.sku_id === s.sku_id) { <svg lucideChevronRight class="chip__check" size="14" aria-hidden="true"></svg> }
+                    {{ o.option || o.sku_code }}
+                    @if (!o.purchasable || o.availability === 'OUT_OF_STOCK') { · {{ 'Out of stock' | t }} }
+                  </button>
+                }
+              </div>
+            </fieldset>
+            @if (optionRequired()) {
+              <p class="notice notice--error" role="alert">{{ 'Choose an option to add this to your cart' | t }}</p>
+            }
+          }
+
+          <div class="buy-row">
+            <div class="stepper" role="group" [attr.aria-label]="'Quantity' | t">
+              <button type="button" [attr.aria-label]="'One less' | t" [disabled]="quantity() <= 1" (click)="changeQuantity(-1)">−</button>
+              <output>{{ quantity() | num }}</output>
+              <button type="button" [attr.aria-label]="'One more' | t" [disabled]="quantity() >= 20" (click)="changeQuantity(1)">+</button>
+            </div>
+            <button class="btn btn--block add-btn only-wide" type="button" [disabled]="!canBuy() || adding()" (click)="add()">
+              {{ (adding() ? 'Adding…' : !canBuy() ? 'Out of stock' : 'Add to cart') | t }}
+            </button>
+          </div>
+          @if (quantity() >= 20) {
+            <p class="muted hint">{{ 'Maximum {n}' | t: { n: (20 | num) } }}</p>
+          }
+          @if (addError()) {
+            <p class="notice notice--error" role="alert">{{ addError() | t }}</p>
+          }
+          @if (added() && !addError()) {
+            <p class="notice notice--ok only-wide" role="status">
+              {{ 'Added to cart' | t }} <a routerLink="/cart">{{ 'View cart' | t }}</a>
+            </p>
+          }
+        }
+
+        <div class="accordion">
+          <section>
+            <button type="button" class="accordion__head" [attr.aria-expanded]="openSection() === 'description'" (click)="toggleSection('description')">
+              {{ 'Description' | t }}
+              <svg lucideChevronRight class="accordion__chevron" size="18" aria-hidden="true"></svg>
+            </button>
+            @if (openSection() === 'description') {
+              <div class="accordion__body">
+                @if (p.description) {
+                  <p [class.clamp]="!descriptionExpanded()">{{ p.description }}</p>
+                  @if (!descriptionExpanded()) {
+                    <button type="button" class="btn btn--link" (click)="descriptionExpanded.set(true)">{{ 'Read more' | t }}</button>
+                  }
+                } @else {
+                  <p class="muted">{{ 'No description yet.' | t }}</p>
+                }
+              </div>
+            }
+          </section>
+          <section>
+            <button type="button" class="accordion__head" [attr.aria-expanded]="openSection() === 'specifications'" (click)="toggleSection('specifications')">
+              {{ 'Specifications' | t }}
+              <svg lucideChevronRight class="accordion__chevron" size="18" aria-hidden="true"></svg>
+            </button>
+            @if (openSection() === 'specifications') {
+              <div class="accordion__body">
+                @if (specAttributes().length) {
+                  <dl class="specs">
+                    @for (a of specAttributes(); track a.code) {
+                      <div class="specs__row">
+                        <dt>{{ a.label }}</dt>
+                        <dd>{{ a.display.join(', ') }}{{ a.unit ? ' ' + a.unit : '' }}</dd>
+                      </div>
+                    }
+                  </dl>
+                } @else {
+                  <p class="muted">{{ 'No specifications yet.' | t }}</p>
+                }
+              </div>
+            }
+          </section>
+          <section>
+            <button type="button" class="accordion__head" [attr.aria-expanded]="openSection() === 'delivery'" (click)="toggleSection('delivery')">
+              {{ 'Delivery and returns' | t }}
+              <svg lucideChevronRight class="accordion__chevron" size="18" aria-hidden="true"></svg>
+            </button>
+            @if (openSection() === 'delivery') {
+              <div class="accordion__body">
+                <p>{{ 'Cash on delivery, or pay with Khalti' | t }}</p>
+              </div>
+            }
+          </section>
+        </div>
+
+        @if (related().length) {
+          <section class="related" [attr.aria-labelledby]="'related-title'">
+            <header class="rail-head">
+              <h2 id="related-title">{{ 'More in {category}' | t: { category: categoryLabel() } }}</h2>
+              <a routerLink="/search" [queryParams]="{ q: categoryLabel() }">{{ 'See all' | t }}</a>
+            </header>
+            <ul class="rail">
+              @for (r of related(); track r.id) {
+                <li>
+                  <a class="pcard" [routerLink]="['/products', r.id]">
+                    <span class="pcard__photo"><app-product-picture [image]="r.images?.[0]" sizes="200px" /></span>
+                    <span class="pcard__name">{{ r.name }}</span>
+                  </a>
+                </li>
+              }
+            </ul>
+          </section>
+        }
+      </div>
+    </article>
+  } @else {
+    <div class="skeleton-page" aria-busy="true">
+      <div class="skeleton skeleton--photo"></div>
+      <div class="skeleton skeleton--line skeleton--w40"></div>
+      <div class="skeleton skeleton--line skeleton--w80"></div>
+      <div class="skeleton skeleton--line skeleton--w60"></div>
+      <div class="skeleton skeleton--block"></div>
+    </div>
+  }
+</div>
+
+@if (product(); as p) {
+  @if (selected(); as s) {
+    <div class="sticky-buy only-compact">
+      <span class="sticky-buy__price">
+        {{ displayedPrice() ? (displayedPrice() | money) : ('Price not set' | t) }}
+        <small>{{ 'incl. VAT' | t }}</small>
+      </span>
+      <button class="btn add-btn" type="button" [disabled]="!canBuy() || adding()" (click)="add()">
+        {{ (adding() ? 'Adding…' : !canBuy() ? 'Out of stock' : 'Add to cart') | t }}
+      </button>
+    </div>
+    @if (added() && !addError()) {
+      <p class="toast only-compact" role="status">
+        {{ 'Added to cart' | t }} <a routerLink="/cart">{{ 'View cart' | t }}</a>
+      </p>
+    }
+  }
+}
+
+@if (viewerOpen() && images().length) {
+  <div class="viewer" role="dialog" aria-modal="true"
+    [attr.aria-label]="'Photo {n} of {total}' | t: { n: (shownIndex() + 1 | num), total: (images().length | num) }">
+    <button type="button" class="viewer__close" [attr.aria-label]="'Close' | t" (click)="closeViewer()">×</button>
+    <button type="button" class="viewer__nav viewer__nav--prev" [attr.aria-label]="'Previous photo' | t" (click)="stepImage(-1)">
+      <svg lucideChevronLeft size="28" aria-hidden="true"></svg>
+    </button>
+    <app-product-picture [image]="shown()" sizes="100vw" [eager]="true" />
+    <button type="button" class="viewer__nav viewer__nav--next" [attr.aria-label]="'Next photo' | t" (click)="stepImage(1)">
+      <svg lucideChevronRight size="28" aria-hidden="true"></svg>
+    </button>
+    <span class="counter">{{ shownIndex() + 1 | num }} / {{ images().length | num }}</span>
+  </div>
+}
