@@ -1,0 +1,125 @@
+<h1 class="visually-hidden">{{ 'Sabai online shop' | t }}</h1>
+
+<div class="trust">
+  <ul class="wrap trust__list">
+    <li><svg lucideBanknote size="16" aria-hidden="true"></svg>{{ 'Cash on delivery' | t }}</li>
+    <li><svg lucideWallet size="16" aria-hidden="true"></svg>{{ 'Khalti' | t }}</li>
+    @if (content.returnDays; as days) {
+      <li><svg lucidePackage size="16" aria-hidden="true"></svg>{{ '{n}-day returns' | t: { n: (days | num) } }}</li>
+    }
+  </ul>
+</div>
+
+<div class="wrap home">
+  @if (banner(); as b) {
+    <a class="banner" [routerLink]="b.link">
+      <span class="banner__text">{{ b.text }}</span>
+      <svg lucideChevronRight size="24" aria-hidden="true"></svg>
+    </a>
+  }
+
+  @if (categories().length) {
+    <nav [attr.aria-label]="'Categories' | t">
+      <ul class="cats">
+        @for (c of categories().slice(0, 7); track c.category_id) {
+          <li>
+            <a class="cat" routerLink="/products">
+              <span class="cat__icon"><svg lucideTag size="22" aria-hidden="true"></svg></span>
+              <span class="cat__name">{{ c.name }}</span>
+            </a>
+          </li>
+        }
+        <li class="cats__all">
+          <a class="cat" routerLink="/products">
+            <span class="cat__icon"><svg lucideLayoutGrid size="22" aria-hidden="true"></svg></span>
+            <span class="cat__name">{{ 'All' | t }}</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  }
+
+  @if (failed()) {
+    <p class="rail-error" role="alert">
+      {{ 'We could not load the products. The rest of the page still works.' | t }}
+      <button type="button" (click)="loadProducts()">{{ 'Try again' | t }}</button>
+    </p>
+  } @else if (cards() === null) {
+    <ul class="rail" aria-busy="true">
+      @for (n of [1, 2, 3, 4]; track n) { <li class="skeleton"></li> }
+    </ul>
+  } @else if (cards()!.length === 0) {
+    <p class="empty">{{ 'No products yet.' | t }}</p>
+  } @else {
+    @if (deals().length) {
+      <section aria-labelledby="deals-title">
+        <header class="rail-head">
+          <h2 id="deals-title">{{ 'Deals' | t }}</h2>
+          <a routerLink="/products" [attr.aria-label]="'See all deals' | t">{{ 'See all' | t }}</a>
+        </header>
+        <ng-container [ngTemplateOutlet]="rail" [ngTemplateOutletContext]="{ items: deals(), first: true }" />
+      </section>
+    }
+    @if (others().length) {
+      <section aria-labelledby="products-title">
+        <header class="rail-head">
+          <h2 id="products-title">{{ 'Products' | t }}</h2>
+          <a routerLink="/products" [attr.aria-label]="'See all products' | t">{{ 'See all' | t }}</a>
+        </header>
+        <ng-container [ngTemplateOutlet]="rail" [ngTemplateOutletContext]="{ items: others(), first: !deals().length }" />
+      </section>
+    }
+  }
+
+  <section class="worry" aria-labelledby="worry-title">
+    <h2 id="worry-title">{{ 'Shop without worry' | t }}</h2>
+    <ul>
+      <li>
+        <svg lucideBanknote size="24" aria-hidden="true"></svg>
+        <div><strong>{{ 'Pay when it arrives' | t }}</strong><span>{{ 'Cash on delivery, or pay with Khalti' | t }}</span></div>
+      </li>
+      <li>
+        <svg lucideTruck size="24" aria-hidden="true"></svg>
+        <div><strong>{{ 'No surprise fees' | t }}</strong><span>{{ 'Delivery fee shown before you pay' | t }}</span></div>
+      </li>
+      @if (content.returnDays; as days) {
+        <li>
+          <svg lucidePackage size="24" aria-hidden="true"></svg>
+          <div><strong>{{ '{n}-day returns' | t: { n: (days | num) } }}</strong><span>{{ 'Changed your mind? Send it back' | t }}</span></div>
+        </li>
+      }
+      @if (content.phone) {
+        <li>
+          <svg lucideSmartphone size="24" aria-hidden="true"></svg>
+          <div><strong>{{ 'Real people to help' | t }}</strong><span>{{ content.phone }} · {{ content.hours }}</span></div>
+        </li>
+      }
+    </ul>
+  </section>
+</div>
+
+<ng-template #rail let-items="items" let-first="first">
+  <ul class="rail">
+    @for (c of $any(items); track c.id; let i = $index) {
+      <li>
+        <a class="pcard" [routerLink]="['/products', c.id]">
+          <span class="pcard__photo">
+            <app-product-picture [image]="c.image" [eager]="first && i < 2" sizes="(max-width: 767px) calc(50vw - 22px), 290px" />
+            @if (!c.image) { <svg class="pcard__placeholder" lucidePackage size="40" aria-hidden="true"></svg> }
+            @if (c.off !== null) { <span class="deal">−{{ c.off | num }}%</span> }
+            @if (c.soldOut) {
+              <span class="stock">{{ 'Out of stock' | t }}</span>
+            } @else if (c.lowStock) {
+              <span class="stock"><svg lucideTriangleAlert size="14" aria-hidden="true"></svg>{{ 'Few left' | t }}</span>
+            }
+          </span>
+          <span class="pcard__name">{{ c.name }}</span>
+          <span class="pcard__price">
+            @if (c.price) { <strong>{{ c.price | money }}</strong> } @else { {{ 'Price not set' | t }} }
+            @if (c.was) { <s>{{ c.was | money }}</s> }
+          </span>
+        </a>
+      </li>
+    }
+  </ul>
+</ng-template>

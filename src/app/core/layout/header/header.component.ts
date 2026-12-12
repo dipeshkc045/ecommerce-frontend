@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { LucideLogOut, LucideShoppingCart } from '@lucide/angular';
+import { LucideGlobe, LucideLogOut, LucideMenu, LucideShoppingCart, LucideUser } from '@lucide/angular';
 
 import { AuthService } from '../../auth/auth.service';
 import { CartService } from '../../cart/cart.service';
@@ -10,7 +10,7 @@ import { NumPipe, TPipe } from '../../i18n/pipes';
 @Component({
   standalone: true,
   selector: 'app-header',
-  imports: [RouterLink, RouterLinkActive, LucideShoppingCart, LucideLogOut, TPipe, NumPipe],
+  imports: [RouterLink, RouterLinkActive, LucideGlobe, LucideLogOut, LucideMenu, LucideShoppingCart, LucideUser, TPipe, NumPipe],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -12,6 +12,8 @@ export interface Sku {
   sku_code: string;
   option: string | null;
   price: Money | null;
+  /** The regular price to cross out while a sale applies. */
+  compare_at?: Money | null;
   availability: Availability;
   purchasable: boolean;
 }
@@ -165,3 +167,19 @@ export interface AddressBody {
 }
 
 export const PROVINCES = ['Koshi', 'Madhesh', 'Bagmati', 'Gandaki', 'Lumbini', 'Karnali', 'Sudurpashchim'] as const;
+
+export interface CategoryNode {
+  category_id: string;
+  name: string;
+  slug: string;
+  children: CategoryNode[];
+}
+
+/** A home page banner (#68): text and an in-shop link, already in the asked language. */
+export interface Banner {
+  banner_id: string;
+  text: string;
+  link: string;
+  image_asset_id: string | null;
+  display_order: number;
+}
