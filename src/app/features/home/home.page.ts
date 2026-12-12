@@ -44,7 +44,8 @@ export class HomePage {
   readonly content = SHOP_CONTENT;
   readonly cards = signal<Card[] | null>(null);
   readonly failed = signal(false);
-  readonly categories = signal<CategoryNode[]>([]);
+  /** null while the first request is in flight, so the nav can reserve its space instead of popping in (CLS). */
+  readonly categories = signal<CategoryNode[] | null>(null);
   readonly banner = signal<Banner | null>(null);
 
   readonly deals = computed(() => (this.cards() ?? []).filter((c) => c.off !== null).slice(0, RAIL));

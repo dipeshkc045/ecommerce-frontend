@@ -31,10 +31,13 @@
           }
         </button>
         @if (selected(); as s) {
-          <button type="button" class="heart" [attr.aria-pressed]="wishlist.saved().has(s.sku_id)"
+          <button type="button" class="heart" [attr.aria-pressed]="wishlist.saved().has(s.sku_id)" [disabled]="wishlist.isPending(s.sku_id)"
             [attr.aria-label]="'Save {name} to favourites' | t: { name: p.name }" (click)="wishlist.toggle(s.sku_id)">
             <svg lucideHeart size="22" aria-hidden="true"></svg>
           </button>
+          @if (wishlist.error(); as e) {
+            @if (e.skuId === s.sku_id) { <p class="notice notice--error" role="alert">{{ e.message | t }}</p> }
+          }
         }
         @if (images().length > 1) {
           <ul class="thumbs" [attr.aria-label]="'More images' | t">
