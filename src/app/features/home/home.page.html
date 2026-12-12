@@ -26,10 +26,14 @@
     </div>
   }
 
-  @if (categories().length) {
+  @if (categories() === null) {
+    <ul class="cats" aria-hidden="true">
+      @for (n of [1, 2, 3, 4, 5]; track n) { <li class="cat"><span class="cat__icon cat__icon--loading"></span></li> }
+    </ul>
+  } @else if (categories()!.length) {
     <nav [attr.aria-label]="'Categories' | t">
       <ul class="cats">
-        @for (c of categories().slice(0, 7); track c.category_id) {
+        @for (c of categories()!.slice(0, 7); track c.category_id) {
           <li>
             <a class="cat" routerLink="/search" [queryParams]="{ q: c.name }">
               <span class="cat__icon">
@@ -138,9 +142,13 @@
           </span>
         </a>
         @if (c.skuId) {
-          <button type="button" class="heart" [attr.aria-pressed]="wishlist.saved().has(c.skuId)" [attr.aria-label]="'Save {name} to favourites' | t: { name: c.name }" (click)="wishlist.toggle(c.skuId)">
+          <button type="button" class="heart" [attr.aria-pressed]="wishlist.saved().has(c.skuId)" [disabled]="wishlist.isPending(c.skuId)"
+            [attr.aria-label]="'Save {name} to favourites' | t: { name: c.name }" (click)="wishlist.toggle(c.skuId)">
             <svg lucideHeart size="20" aria-hidden="true"></svg>
           </button>
+          @if (wishlist.error(); as e) {
+            @if (e.skuId === c.skuId) { <p class="heart-error" role="alert">{{ e.message | t }}</p> }
+          }
         }
       </li>
     }

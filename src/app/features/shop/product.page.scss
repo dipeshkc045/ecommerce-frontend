@@ -106,6 +106,7 @@
 
   &[aria-pressed='true'] { color: var(--brand-primary); }
   &[aria-pressed='true'] svg { fill: var(--brand-primary); }
+  &:disabled { opacity: 0.6; }
 }
 
 // ── Info column

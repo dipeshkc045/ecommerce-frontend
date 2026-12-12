@@ -29,4 +29,37 @@ describe('toCard', () => {
   it('marks a product with nothing to buy as sold out', () => {
     expect(toCard(product(sku({ availability: 'OUT_OF_STOCK' }))).soldOut).toBe(true);
   });
+
+  it('has no price, and is sold out, when every sku has none to sell', () => {
+    const card = toCard(product(sku({ price: null })));
+    expect(card.price).toBeNull();
+    expect(card.soldOut).toBe(true);
+  });
+
+  it('has no price when there are no skus at all', () => {
+    const card = toCard(product());
+    expect(card.price).toBeNull();
+    expect(card.was).toBeNull();
+    expect(card.soldOut).toBe(true);
+    expect(card.skuId).toBeNull();
+  });
+
+  it('shows no discount when the compare-at price is not above the price', () => {
+    expect(toCard(product(sku({ compare_at: npr(249900) }))).off).toBeNull();
+    expect(toCard(product(sku({ compare_at: npr(100000) }))).off).toBeNull();
+  });
+
+  it('is sold out when the only sku is not purchasable, even if it shows stock', () => {
+    // A hidden or discontinued variant: purchasable false, but availability is not OUT_OF_STOCK.
+    expect(toCard(product(sku({ purchasable: false, availability: 'IN_STOCK' }))).soldOut).toBe(true);
+  });
+
+  it('picks the cheapest buyable sku’s price, ignoring unpurchasable ones', () => {
+    const card = toCard(product(
+      sku({ sku_id: 'cheap-but-unbuyable', price: npr(1), purchasable: false }),
+      sku({ sku_id: 'buyable', price: npr(249900) }),
+    ));
+    expect(card.price).toEqual(npr(249900));
+    expect(card.skuId).toBe('buyable');
+  });
 });
