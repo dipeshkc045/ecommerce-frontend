@@ -24,7 +24,7 @@
  *      redefines layer 2 under [data-theme="dark"]; no component or utility changes.
  */
 
-@theme {
+@theme static {
   /* Start from an empty colour and breakpoint set, so Tailwind's default palette
      (bg-green-200, bg-red-300 …) and sm/xl/2xl breakpoints can't leak in. */
   --color-*: initial;
