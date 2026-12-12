@@ -4,18 +4,26 @@
   <ul class="wrap trust__list">
     <li><svg lucideBanknote size="16" aria-hidden="true"></svg>{{ 'Cash on delivery' | t }}</li>
     <li><svg lucideWallet size="16" aria-hidden="true"></svg>{{ 'Khalti' | t }}</li>
-    @if (content.returnDays; as days) {
-      <li><svg lucidePackage size="16" aria-hidden="true"></svg>{{ '{n}-day returns' | t: { n: (days | num) } }}</li>
-    }
+    <li class="wide"><svg lucideTruck size="16" aria-hidden="true"></svg>{{ content.delivery.label | t }}</li>
+    <li><svg lucidePackage size="16" aria-hidden="true"></svg>{{ content.returns.label | t }}</li>
+    <li class="wide trust__district">
+      <svg lucideMapPin size="16" aria-hidden="true"></svg>{{ 'Deliver to:' | t }}<app-district-picker />
+    </li>
   </ul>
 </div>
 
 <div class="wrap home">
   @if (banner(); as b) {
-    <a class="banner" [routerLink]="b.link">
-      <span class="banner__text">{{ b.text }}</span>
-      <svg lucideChevronRight size="24" aria-hidden="true"></svg>
-    </a>
+    <div class="banner">
+      <div class="banner__body">
+        @if (bestOff()) { <span class="banner__badge">{{ 'Up to {n}% off' | t: { n: (bestOff() | num) } }}</span> }
+        <a class="banner__text" [routerLink]="b.link">{{ b.text }}</a>
+        <span class="banner__sub">{{ 'Prices include VAT' | t }}</span>
+      </div>
+      <span class="banner__cta" aria-hidden="true">{{ 'Shop deals' | t }}</span>
+      <span class="banner__art" aria-hidden="true"><svg lucideSmartphone size="44"></svg></span>
+      <svg class="banner__chevron" lucideChevronRight size="24" aria-hidden="true"></svg>
+    </div>
   }
 
   @if (categories().length) {
@@ -23,8 +31,17 @@
       <ul class="cats">
         @for (c of categories().slice(0, 7); track c.category_id) {
           <li>
-            <a class="cat" routerLink="/products">
-              <span class="cat__icon"><svg lucideTag size="22" aria-hidden="true"></svg></span>
+            <a class="cat" routerLink="/search" [queryParams]="{ q: c.name }">
+              <span class="cat__icon">
+                @switch (icon(c.slug)) {
+                  @case ('phone') { <svg lucideSmartphone size="22" aria-hidden="true"></svg> }
+                  @case ('star') { <svg lucideStar size="22" aria-hidden="true"></svg> }
+                  @case ('tag') { <svg lucideTag size="22" aria-hidden="true"></svg> }
+                  @case ('home') { <svg lucideHouse size="22" aria-hidden="true"></svg> }
+                  @case ('heart') { <svg lucideHeart size="22" aria-hidden="true"></svg> }
+                  @default { <svg lucidePackage size="22" aria-hidden="true"></svg> }
+                }
+              </span>
               <span class="cat__name">{{ c.name }}</span>
             </a>
           </li>
@@ -32,7 +49,7 @@
         <li class="cats__all">
           <a class="cat" routerLink="/products">
             <span class="cat__icon"><svg lucideLayoutGrid size="22" aria-hidden="true"></svg></span>
-            <span class="cat__name">{{ 'All' | t }}</span>
+            <span class="cat__name"><span class="only-phone">{{ 'All' | t }}</span><span class="wide">{{ 'All categories' | t }}</span></span>
           </a>
         </li>
       </ul>
@@ -60,13 +77,18 @@
         <ng-container [ngTemplateOutlet]="rail" [ngTemplateOutletContext]="{ items: deals(), first: true }" />
       </section>
     }
-    @if (others().length) {
-      <section aria-labelledby="products-title">
+    <section class="deliver" aria-labelledby="deliver-title">
+      <h2 id="deliver-title"><svg lucideMapPin size="20" aria-hidden="true"></svg>{{ 'Where should we deliver?' | t }}</h2>
+      <p>{{ 'Choose your district to see delivery fees and dates on every product.' | t }}</p>
+      <app-district-picker variant="button" />
+    </section>
+    @if (arrivals().length) {
+      <section aria-labelledby="arrivals-title">
         <header class="rail-head">
-          <h2 id="products-title">{{ 'Products' | t }}</h2>
-          <a routerLink="/products" [attr.aria-label]="'See all products' | t">{{ 'See all' | t }}</a>
+          <h2 id="arrivals-title">{{ 'New arrivals' | t }}</h2>
+          <a routerLink="/products" [attr.aria-label]="'See all new arrivals' | t">{{ 'See all' | t }}</a>
         </header>
-        <ng-container [ngTemplateOutlet]="rail" [ngTemplateOutletContext]="{ items: others(), first: !deals().length }" />
+        <ng-container [ngTemplateOutlet]="rail" [ngTemplateOutletContext]="{ items: arrivals(), first: !deals().length }" />
       </section>
     }
   }
@@ -80,20 +102,16 @@
       </li>
       <li>
         <svg lucideTruck size="24" aria-hidden="true"></svg>
-        <div><strong>{{ 'No surprise fees' | t }}</strong><span>{{ 'Delivery fee shown before you pay' | t }}</span></div>
+        <div><strong>{{ content.delivery.label | t }}</strong><span>{{ 'Fee and date shown before you pay' | t }}</span></div>
       </li>
-      @if (content.returnDays; as days) {
-        <li>
-          <svg lucidePackage size="24" aria-hidden="true"></svg>
-          <div><strong>{{ '{n}-day returns' | t: { n: (days | num) } }}</strong><span>{{ 'Changed your mind? Send it back' | t }}</span></div>
-        </li>
-      }
-      @if (content.phone) {
-        <li>
-          <svg lucideSmartphone size="24" aria-hidden="true"></svg>
-          <div><strong>{{ 'Real people to help' | t }}</strong><span>{{ content.phone }} · {{ content.hours }}</span></div>
-        </li>
-      }
+      <li>
+        <svg lucidePackage size="24" aria-hidden="true"></svg>
+        <div><strong>{{ content.returns.label | t }}</strong><span>{{ 'Changed your mind? Send it back' | t }}</span></div>
+      </li>
+      <li>
+        <svg lucideSmartphone size="24" aria-hidden="true"></svg>
+        <div><strong>{{ 'Real people to help' | t }}</strong><span>{{ content.contact.label | t }}</span></div>
+      </li>
     </ul>
   </section>
 </div>
@@ -119,6 +137,11 @@
             @if (c.was) { <s>{{ c.was | money }}</s> }
           </span>
         </a>
+        @if (c.skuId) {
+          <button type="button" class="heart" [attr.aria-pressed]="wishlist.saved().has(c.skuId)" [attr.aria-label]="'Save {name} to favourites' | t: { name: c.name }" (click)="wishlist.toggle(c.skuId)">
+            <svg lucideHeart size="20" aria-hidden="true"></svg>
+          </button>
+        }
       </li>
     }
   </ul>

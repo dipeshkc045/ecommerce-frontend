@@ -4,6 +4,7 @@ import { LucideGlobe } from '@lucide/angular';
 
 import { I18nService } from '../../i18n/i18n.service';
 import { TPipe } from '../../i18n/pipes';
+import { SHOP_CONTENT } from '../../../features/home/home-content';
 
 /**
  * UX-5 footer. It lists only pages that exist: delivery, returns, terms and privacy arrive with #245, and the
@@ -19,4 +20,5 @@ import { TPipe } from '../../i18n/pipes';
 })
 export class FooterComponent {
   readonly i18n = inject(I18nService);
+  readonly content = SHOP_CONTENT;
 }

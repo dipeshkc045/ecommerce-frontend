@@ -45,7 +45,9 @@ import { TPipe } from '../../i18n/pipes';
       font-size: var(--text-caption);
       font-weight: 600;
     }
+    a svg { box-sizing: content-box; padding: 0.125rem 1rem; border-radius: 999px; }
     a.active { color: var(--brand-primary); }
+    a.active svg { background: var(--brand-primary-subtle); }
     @media (min-width: 48rem) { :host { display: none; } }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

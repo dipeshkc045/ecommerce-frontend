@@ -11,6 +11,8 @@ export interface Card {
   off: number | null;
   lowStock: boolean;
   soldOut: boolean;
+  /** What the heart saves: the variant whose price is shown. */
+  skuId: string | null;
 }
 
 const cheapest = (skus: Sku[]): Sku | null =>
@@ -33,5 +35,6 @@ export function toCard(p: Product): Card {
     off: percent >= 5 ? percent : null,
     lowStock: buyable.length > 0 && buyable.every((s) => s.availability === 'LOW_STOCK'),
     soldOut: buyable.length === 0,
+    skuId: sku?.sku_id ?? p.skus[0]?.sku_id ?? null,
   };
 }

@@ -18,6 +18,16 @@ export const routes: Routes = [
         loadComponent: () => import('./features/home/home.page').then(m => m.HomePage),
       },
       {
+        path: 'search',
+        title: 'Search',
+        loadComponent: () => import('./features/search/search.page').then(m => m.SearchPage),
+      },
+      {
+        path: 'info/:page',
+        title: 'Information',
+        loadComponent: () => import('./features/info/info.page').then(m => m.InfoPage),
+      },
+      {
         path: 'products',
         title: 'Products',
         loadComponent: () => import('./features/shop/products.page').then(m => m.ProductsPage),

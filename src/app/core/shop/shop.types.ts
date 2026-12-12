@@ -183,3 +183,16 @@ export interface Banner {
   image_asset_id: string | null;
   display_order: number;
 }
+
+export interface Wishlist {
+  wishlist_id: string;
+  name: string;
+  items: { sku_id: string }[];
+}
+
+/** One search result: the search service returns no picture or stock. */
+export interface SearchItem {
+  product_id: string;
+  name: string;
+  price: { min: Money | null; max: Money | null } | null;
+}

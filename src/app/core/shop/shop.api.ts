@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 
 import type {
   Address, AddressBody, Banner, Cart, CategoryNode, CodeSent, OrderDetail, OrderSummary, Page, PaymentMethod, Placement, Product, Session,
+  SearchItem, Wishlist,
 } from './shop.types';
 
 const V1 = '/web/v1';
@@ -37,6 +38,23 @@ export class ShopApi {
   }
   banners(placement: string, locale: string): Observable<{ items: Banner[] }> {
     return this.http.get<{ items: Banner[] }>(`${V1}/content/banners`, { params: { placement, locale } });
+  }
+
+  search(q: string, locale: string): Observable<{ items: SearchItem[] }> {
+    return this.http.get<{ items: SearchItem[] }>(`${V1}/search`, { params: { q, locale } });
+  }
+
+  wishlists(): Observable<{ items: Wishlist[] }> {
+    return this.http.get<{ items: Wishlist[] }>(`${V1}/me/wishlists`);
+  }
+  saveWishlist(id: string, name: string): Observable<Wishlist> {
+    return this.http.put<Wishlist>(`${V1}/me/wishlists/${id}`, { name });
+  }
+  addToWishlist(id: string, skuId: string): Observable<Wishlist> {
+    return this.http.put<Wishlist>(`${V1}/me/wishlists/${id}/items/${skuId}`, {});
+  }
+  removeFromWishlist(id: string, skuId: string): Observable<Wishlist> {
+    return this.http.delete<Wishlist>(`${V1}/me/wishlists/${id}/items/${skuId}`);
   }
 
   cart(): Observable<Cart> {

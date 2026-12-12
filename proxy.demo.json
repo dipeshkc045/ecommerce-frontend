@@ -1,0 +1,3 @@
+{
+  "/web": { "target": "http://localhost:8190", "secure": false, "changeOrigin": false }
+}

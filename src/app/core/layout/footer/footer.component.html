@@ -1,10 +1,22 @@
 <footer class="site-footer">
   <div class="inner">
-    <nav [attr.aria-label]="'Help' | t">
-      <h2>{{ 'Help' | t }}</h2>
-      <a routerLink="/orders">{{ 'Track an order' | t }}</a>
-      <a routerLink="/products">{{ 'All Products' | t }}</a>
-    </nav>
+    <div class="columns">
+      <nav [attr.aria-label]="'Help' | t">
+        <h2>{{ 'Help' | t }}</h2>
+        <a routerLink="/info/delivery">{{ 'Delivery' | t }}</a>
+        <a routerLink="/info/returns">{{ 'Returns' | t }}</a>
+        <a routerLink="/orders">{{ 'Track an order' | t }}</a>
+        <p>{{ content.contactLine.label | t }}</p>
+      </nav>
+      <nav [attr.aria-label]="'About' | t">
+        <h2>{{ 'About' | t }}</h2>
+        <a routerLink="/info/about">{{ content.about.label | t }}</a>
+        <a routerLink="/info/terms">{{ 'Terms' | t }}</a>
+        <a routerLink="/info/privacy">{{ 'Privacy' | t }}</a>
+        <p>{{ content.grievance.label | t }}</p>
+      </nav>
+    </div>
+    <p class="company">{{ content.company.label | t }}</p>
     <p class="lang">
       <svg lucideGlobe size="18" aria-hidden="true"></svg>
       <button type="button" lang="en" [attr.aria-pressed]="i18n.lang() === 'en'" (click)="i18n.set('en')">English</button>
