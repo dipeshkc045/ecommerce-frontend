@@ -1,4 +1,9 @@
 {
+  "/web/v1/search": {
+    "target": "http://localhost:8182",
+    "secure": false,
+    "changeOrigin": false
+  },
   "/web": {
     "target": "http://localhost:8180",
     "secure": false,

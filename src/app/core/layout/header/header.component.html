@@ -12,6 +12,11 @@
       </a>
     </nav>
 
+    <form class="search" role="search" (submit)="search($event, box.value)">
+      <svg lucideSearch size="20" aria-hidden="true"></svg>
+      <input #box type="search" name="q" [attr.aria-label]="'Search products and brands' | t" [placeholder]="'Search products and brands' | t" />
+    </form>
+
     <div class="actions">
       <button
         class="action"
@@ -20,26 +25,26 @@
         [attr.aria-label]="(i18n.lang() === 'en' ? 'Change language to Nepali' : 'Change language to English') | t"
         (click)="i18n.toggle()"
       >
-        <svg lucideGlobe size="22" class="only-phone" aria-hidden="true"></svg>
-        <span class="only-wide">{{ i18n.lang() === 'en' ? 'EN · नेपाली' : 'ने · English' }}</span>
+        <svg lucideGlobe size="22" class="compact-only" aria-hidden="true"></svg>
+        <span class="full-only">{{ i18n.lang() === 'en' ? 'EN · नेपाली' : 'ने · English' }}</span>
       </button>
 
       @if (isLoggedIn()) {
-        <a routerLink="/orders" routerLinkActive="active" class="action only-wide">
-          <svg lucideUser size="20" aria-hidden="true"></svg>{{ 'My orders' | t }}
+        <a routerLink="/orders" routerLinkActive="active" class="action account">
+          <svg lucideUser size="20" aria-hidden="true"></svg><span class="full-only">{{ 'My orders' | t }}</span>
         </a>
         <button class="action" type="button" [attr.aria-label]="'Sign out' | t" (click)="logout()">
           <svg lucideLogOut size="20" aria-hidden="true"></svg>
         </button>
       } @else {
-        <a routerLink="/login" class="action only-wide">
-          <svg lucideUser size="20" aria-hidden="true"></svg>{{ 'Sign in' | t }}
+        <a routerLink="/login" class="action account">
+          <svg lucideUser size="20" aria-hidden="true"></svg><span class="full-only">{{ 'Sign in' | t }}</span>
         </a>
       }
 
       <a routerLink="/cart" class="action cart" [attr.aria-label]="'Shopping cart' | t">
         <svg lucideShoppingCart size="22" aria-hidden="true"></svg>
-        <span class="only-wide">{{ 'Cart' | t }}</span>
+        <span class="full-only">{{ 'Cart' | t }}@if (cartCount() > 0) { ({{ cartCount() | num }})}</span>
         @if (cartCount() > 0) {
           <span class="cart__badge">{{ cartCount() | num }}</span>
         }

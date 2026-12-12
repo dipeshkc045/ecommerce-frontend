@@ -98,7 +98,9 @@ h2 { font-size: var(--text-h2); line-height: var(--text-h2--line-height); font-w
 
 @media (min-width: 48rem) {
   .cats {
-    grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
     gap: 0.75rem;
 
     li:nth-child(n + 5):not(.cats__all) { display: list-item; }
@@ -243,4 +245,104 @@ h2 { font-size: var(--text-h2); line-height: var(--text-h2--line-height); font-w
     ul { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
     li { flex-direction: column; }
   }
+}
+
+// ── Board details
+.wide,
+.trust__list li.wide { display: none; }
+
+.trust__district { gap: 0.25rem; }
+
+.banner { position: relative; display: flex; align-items: center; gap: 0.75rem; }
+
+.banner__body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+
+// The whole banner is the link
+.banner__text::after { content: ''; position: absolute; inset: 0; }
+
+.banner__badge {
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-deal);
+  color: var(--accent-on-deal);
+  font-size: var(--text-caption);
+}
+
+.banner__sub,
+.banner__cta { display: none; }
+
+.banner__art {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: var(--radius-md);
+  background: var(--brand-primary-hover);
+}
+
+.rail li { position: relative; }
+
+.heart {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 0.375rem solid transparent;
+  border-radius: 50%;
+  background-color: var(--surface-raised);
+  background-clip: padding-box;
+  color: var(--fg-primary);
+
+  &[aria-pressed='true'] { color: var(--brand-primary); }
+  &[aria-pressed='true'] svg { fill: var(--brand-primary); }
+}
+
+.deliver {
+  padding: 1rem;
+  border: 1px solid var(--line-default);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+
+  h2 { display: flex; align-items: center; gap: 0.5rem; font-size: var(--text-body); }
+  p { margin: 0.25rem 0 0.5rem; color: var(--fg-secondary); font-size: var(--text-body-sm); }
+}
+
+// Phones show the first two new arrivals
+@media (max-width: 47.999rem) {
+  section[aria-labelledby='arrivals-title'] .rail li:nth-child(n + 3) { display: none; }
+}
+
+@media (min-width: 48rem) {
+  .wide { display: inline; }
+  .trust__list li.wide { display: flex; }
+  .only-phone,
+  .deliver,
+  .banner__chevron { display: none; }
+  .banner__body { gap: 0.5rem; }
+  .banner__sub { display: block; font-size: var(--text-body); font-weight: 400; }
+
+  .banner__cta {
+    display: block;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-md);
+    background: var(--surface-raised);
+    color: var(--brand-primary);
+    font-size: var(--text-label);
+  }
+
+  .banner__art { width: 7.5rem; height: 7.5rem; }
+  .pcard__name { font-size: var(--text-caption); }
+}
+
+// Tablets (the 768 board): six tiles, three cards a row, the four reasons side by side
+@media (min-width: 48rem) and (max-width: 79.999rem) {
+  .cats li:nth-child(n + 7):not(.cats__all):nth-child(n),
+  .cats li.cats__all { display: none; }
+  .rail { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .rail li:nth-child(n + 4) { display: none; }
+  .trust__list { flex-wrap: nowrap; gap: 0.75rem; font-size: var(--text-caption); white-space: nowrap; }
+  .worry ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }

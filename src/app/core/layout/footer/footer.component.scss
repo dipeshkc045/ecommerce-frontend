@@ -40,3 +40,16 @@ nav a {
 
   button[aria-pressed='true'] { color: var(--fg-primary); font-weight: 600; }
 }
+
+nav p {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  margin: 0;
+}
+
+.company { font-size: var(--text-caption); }
+
+@media (min-width: 48rem) {
+  .columns { display: grid; grid-template-columns: 14rem 14rem; gap: 1.75rem; }
+}
