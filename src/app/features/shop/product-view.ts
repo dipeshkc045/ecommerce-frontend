@@ -24,3 +24,11 @@ export function stockBadge(skus: Sku[]): { label: string; css: string } {
 export function skuBadge(sku: Sku) {
   return sku.purchasable ? LABELS[sku.availability] : LABELS.OUT_OF_STOCK;
 }
+
+/** Whole percent off, rounded down so it never overstates; null under 5 percent (UX-7 decisions). */
+export function discountPercent(sku: Pick<Sku, 'price' | 'compare_at'>): number | null {
+  const price = sku.price, was = sku.compare_at;
+  if (!price || !was || was.amount_minor <= price.amount_minor) return null;
+  const percent = Math.floor(((was.amount_minor - price.amount_minor) * 100) / was.amount_minor);
+  return percent >= 5 ? percent : null;
+}
