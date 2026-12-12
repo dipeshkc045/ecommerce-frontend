@@ -25,7 +25,8 @@ export function toCard(p: Product): Card {
   const price = sku?.price ?? null;
   const was = price && sku?.compare_at && sku.compare_at.amount_minor > price.amount_minor ? sku.compare_at : null;
   const percent = was && price ? Math.floor(((was.amount_minor - price.amount_minor) * 100) / was.amount_minor) : 0;
-  const buyable = p.skus.filter((s) => s.purchasable && s.availability !== 'OUT_OF_STOCK');
+  // A sku with no price cannot really be bought yet, whatever its stock says.
+  const buyable = p.skus.filter((s) => s.purchasable && s.price && s.availability !== 'OUT_OF_STOCK');
   return {
     id: p.id,
     name: p.name,

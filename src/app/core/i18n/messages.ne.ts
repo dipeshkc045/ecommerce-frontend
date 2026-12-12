@@ -4,6 +4,7 @@
  * the code asks for that are not here. {placeholders} must be the same as in the English key.
  */
 export const NE: Record<string, string> = {
+  'We could not save that. Try again.': 'त्यो सुरक्षित गर्न सकिएन। फेरि प्रयास गर्नुहोस्।',
   // ── Product page (UX-7, ecommerce-platform #171)
   'This product isn’t available any more': 'यो सामान अब उपलब्ध छैन',
   'It may have been removed or replaced.': 'यो हटाइएको वा बदलिएको हुन सक्छ।',

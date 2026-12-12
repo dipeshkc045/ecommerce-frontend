@@ -24,7 +24,7 @@ import { DISTRICTS } from './districts';
   styles: `
     .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     select {
-      min-height: 2rem;
+      min-height: 2.75rem;
       border: 0;
       background: transparent;
       color: var(--brand-primary);
