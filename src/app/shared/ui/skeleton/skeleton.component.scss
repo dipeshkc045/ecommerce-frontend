@@ -2,9 +2,9 @@
   display: block;
   background: linear-gradient(
     90deg,
-    var(--bg-surface-secondary) 25%,
-    var(--bg-elevated) 50%,
-    var(--bg-surface-secondary) 75%
+    var(--surface-subtle) 25%,
+    var(--surface-raised) 50%,
+    var(--surface-subtle) 75%
   );
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;

@@ -1,3 +1,5 @@
+@use '../../../../scss/layout' as layout;
+
 :host { display: inline-block; position: relative; }
 
 .dropdown { position: relative; }
@@ -15,13 +17,13 @@
 
   &:focus-visible {
     outline: none;
-    box-shadow: var(--shadow-focus);
+    box-shadow: 0 0 0 3px var(--brand-primary-subtle);
   }
 }
 
 .dropdown-chevron {
-  transition: transform var(--transition-fast);
-  color: var(--text-muted);
+  transition: transform var(--motion-fast) var(--ease-standard);
+  color: var(--fg-tertiary);
   &.open { transform: rotate(180deg); }
 }
 
@@ -30,11 +32,11 @@
   top: calc(100% + 8px);
   left: 0;
   min-width: 200px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-color);
+  background: var(--surface-raised);
+  border: 1px solid var(--line-default);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-lg);
-  z-index: var(--z-dropdown);
+  box-shadow: var(--shadow-overlay);
+  z-index: layout.$z-dropdown;
   padding: 6px;
   animation: scale-in 150ms ease forwards;
   transform-origin: top left;
@@ -48,22 +50,22 @@
   padding: 9px 12px;
   border: none;
   background: none;
-  color: var(--text-primary);
-  font-size: var(--text-sm);
+  color: var(--fg-primary);
+  font-size: var(--text-body-sm);
   font-family: inherit;
   border-radius: var(--radius-sm);
   cursor: pointer;
   text-align: left;
-  transition: background var(--transition-fast);
+  transition: background var(--motion-fast) var(--ease-standard);
 
-  &:hover {   background: var(--bg-surface-secondary); }
-  &:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+  &:hover { background: var(--surface-subtle); }
+  &:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--brand-primary-subtle); }
   &:disabled { opacity: 0.5; cursor: not-allowed; }
 }
 
 .dropdown-divider {
   border: none;
-  border-top: 1px solid var(--border-color);
+  border-top: 1px solid var(--line-default);
   margin: 6px 0;
 }
 

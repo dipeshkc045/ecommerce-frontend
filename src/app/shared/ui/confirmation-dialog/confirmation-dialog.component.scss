@@ -1,24 +1,26 @@
+@use '../../../../scss/layout' as layout;
+
 :host { display: contents; }
 
 .dialog-overlay {
   position: fixed;
   inset: 0;
-  background: var(--bg-overlay);
+  background: rgb(27 26 23 / 0.5);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 24px;
-  z-index: var(--z-modal);
+  z-index: layout.$z-modal;
   animation: fade-in 150ms ease;
 }
 
 .dialog-panel {
-  background: var(--bg-surface);
+  background: var(--surface-raised);
   border-radius: var(--radius-xl);
   padding: 32px;
   max-width: 420px;
   width: 100%;
-  box-shadow: var(--shadow-xl);
+  box-shadow: var(--shadow-overlay);
   animation: scale-in 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
   text-align: center;
 }
@@ -33,22 +35,22 @@
   margin-bottom: 20px;
 }
 
-.dialog-icon--danger  { background: var(--color-danger-light);  color: var(--color-danger); }
-.dialog-icon--warning { background: var(--color-warning-light); color: var(--color-warning); }
-.dialog-icon--info    { background: var(--color-info-light);    color: var(--color-info); }
+.dialog-icon--danger  { background: var(--status-error-bg);   color: var(--status-error); }
+.dialog-icon--warning { background: var(--status-warning-bg); color: var(--status-warning); }
+.dialog-icon--info    { background: var(--status-info-bg);    color: var(--status-info); }
 
 .dialog-title {
-  font-size: var(--text-xl);
+  font-size: var(--text-h3);
   font-weight: 700;
-  color: var(--text-primary);
+  color: var(--fg-primary);
   margin: 0 0 10px;
 }
 
 .dialog-message {
-  font-size: var(--text-base);
-  color: var(--text-secondary);
+  font-size: var(--text-body);
+  color: var(--fg-secondary);
   margin: 0 0 28px;
-  line-height: var(--leading-relaxed);
+  line-height: 1.625;
 }
 
 .dialog-actions {
@@ -60,35 +62,35 @@
 .btn-cancel {
   flex: 1;
   padding: 11px 20px;
-  border: 1.5px solid var(--border-color);
+  border: 1.5px solid var(--line-default);
   background: transparent;
-  color: var(--text-primary);
-  border-radius: var(--radius-full);
-  font-size: var(--text-sm);
-  font-weight: 600;
+  color: var(--fg-primary);
+  border-radius: 9999px;
+  font-size: var(--text-body-sm);
+  font-weight: var(--font-weight-semibold);
   font-family: inherit;
   cursor: pointer;
-  transition: border-color var(--transition-fast);
-  &:hover { border-color: var(--text-primary); }
+  transition: border-color var(--motion-fast) var(--ease-standard);
+  &:hover { border-color: var(--fg-primary); }
 }
 
 .btn-confirm {
   flex: 1;
   padding: 11px 20px;
   border: none;
-    color: var(--color-text-inverse);
-  border-radius: var(--radius-full);
-  font-size: var(--text-sm);
-  font-weight: 600;
+  color: var(--fg-on-brand);
+  border-radius: 9999px;
+  font-size: var(--text-body-sm);
+  font-weight: var(--font-weight-semibold);
   font-family: inherit;
   cursor: pointer;
-  transition: filter var(--transition-fast);
+  transition: filter var(--motion-fast) var(--ease-standard);
   &:hover { filter: brightness(0.9); }
 }
 
-.btn-confirm--danger  { background: var(--color-danger); }
-.btn-confirm--warning { background: var(--color-warning); }
-.btn-confirm--info    { background: var(--color-info); }
+.btn-confirm--danger  { background: var(--status-error); }
+.btn-confirm--warning { background: var(--status-warning); }
+.btn-confirm--info    { background: var(--status-info); }
 
 @keyframes fade-in {
   from { opacity: 0; }

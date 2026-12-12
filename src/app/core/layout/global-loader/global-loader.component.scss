@@ -1,9 +1,11 @@
+@use '../../../../scss/layout' as layout;
+
 :host {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  z-index: var(--z-toast);
+  z-index: layout.$z-toast;
   pointer-events: none;
 }
 
@@ -15,7 +17,7 @@
 
 .loader-bar {
   height: 100%;
-  background: linear-gradient(90deg, var(--color-accent), var(--color-teal), var(--color-accent));
+  background: linear-gradient(90deg, var(--brand-primary), var(--accent-deal), var(--brand-primary));
   background-size: 200% 100%;
   animation: progress-indeterminate 1.5s ease-in-out infinite;
 }

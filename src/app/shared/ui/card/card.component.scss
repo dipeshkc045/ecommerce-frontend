@@ -5,34 +5,34 @@
 }
 
 :host.app-card--default {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-color);
-  box-shadow: var(--shadow-sm);
+  background: var(--surface-raised);
+  border: 1px solid var(--line-default);
+  box-shadow: var(--shadow-raised);
 }
 
 :host.app-card--elevated {
-  background: var(--bg-surface);
-  box-shadow: var(--shadow-md);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-raised);
 }
 
 :host.app-card--outlined {
   background: transparent;
-  border: 1.5px solid var(--border-color);
+  border: 1.5px solid var(--line-default);
 }
 
 :host.app-card--glass {
-  background: var(--bg-glass);
+  background: var(--surface-raised);
   backdrop-filter: blur(12px);
-  border: 1px solid var(--border-color);
-  box-shadow: var(--shadow-md);
+  border: 1px solid var(--line-default);
+  box-shadow: var(--shadow-raised);
 }
 
 :host.app-card--hoverable {
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  transition: transform var(--motion-base) var(--ease-standard), box-shadow var(--motion-base) var(--ease-standard);
   cursor: pointer;
   &:hover {
     transform: translateY(-2px);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-overlay);
   }
 }
 
@@ -41,15 +41,15 @@
 }
 
 .card-title {
-  font-size: var(--text-lg);
+  font-size: var(--text-body-lg);
   font-weight: 600;
-  color: var(--text-primary);
+  color: var(--fg-primary);
   margin: 0 0 4px;
 }
 
 .card-subtitle {
-  font-size: var(--text-sm);
-  color: var(--text-secondary);
+  font-size: var(--text-body-sm);
+  color: var(--fg-secondary);
   margin: 0;
 }
 

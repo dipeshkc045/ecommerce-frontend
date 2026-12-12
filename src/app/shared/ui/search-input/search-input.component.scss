@@ -4,23 +4,23 @@
   position: relative;
   display: flex;
   align-items: center;
-  background: var(--bg-surface-secondary);
-  border: 1.5px solid var(--border-color);
-  border-radius: var(--radius-full);
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  background: var(--surface-subtle);
+  border: 1.5px solid var(--line-default);
+  border-radius: 9999px;
+  transition: border-color var(--motion-fast) var(--ease-standard), box-shadow var(--motion-fast) var(--ease-standard);
   overflow: hidden;
 
   &.search-wrapper--focused {
-    border-color: var(--color-accent);
-    box-shadow: var(--shadow-focus);
-    background: var(--bg-surface);
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 3px var(--brand-primary-subtle);
+    background: var(--surface-raised);
   }
 }
 
 .search-icon {
   position: absolute;
   left: 14px;
-  color: var(--text-muted);
+  color: var(--fg-tertiary);
   pointer-events: none;
   flex-shrink: 0;
 }
@@ -32,12 +32,12 @@
   background: transparent;
   border: none;
   outline: none;
-  font-size: var(--text-sm);
-  color: var(--text-primary);
+  font-size: var(--text-body-sm);
+  color: var(--fg-primary);
   font-family: inherit;
 
-  &:focus-visible { outline: none; box-shadow: var(--shadow-focus); border-radius: var(--radius-full); }
-  &::placeholder { color: var(--text-muted); }
+  &:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--brand-primary-subtle); border-radius: 9999px; }
+  &::placeholder { color: var(--fg-tertiary); }
 }
 
 .search-clear {
@@ -49,10 +49,10 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: var(--text-muted);
-  color: var(--color-text-inverse);
+  background: var(--fg-tertiary);
+  color: var(--fg-on-brand);
   cursor: pointer;
   opacity: 0.7;
-  transition: opacity var(--transition-fast);
+  transition: opacity var(--motion-fast) var(--ease-standard);
   &:hover { opacity: 1; }
 }
