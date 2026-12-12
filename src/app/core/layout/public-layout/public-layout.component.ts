@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/cor
 import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from '../header/header.component';
 import { FooterComponent } from '../footer/footer.component';
+import { TabBarComponent } from '../tab-bar/tab-bar.component';
 import { GlobalLoaderComponent } from '../global-loader/global-loader.component';
 import { NotificationComponent } from '../notification/notification.component';
 import { LayoutService } from '../layout.service';
@@ -13,6 +14,7 @@ import { LayoutService } from '../layout.service';
     RouterOutlet,
     HeaderComponent,
     FooterComponent,
+    TabBarComponent,
     GlobalLoaderComponent,
     NotificationComponent,
   ],
@@ -26,6 +28,7 @@ import { LayoutService } from '../layout.service';
         <router-outlet />
       </main>
       <app-footer />
+      <app-tab-bar />
     </div>
   `,
   styleUrl: './public-layout.component.scss',

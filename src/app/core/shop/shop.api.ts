@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import type {
-  Address, AddressBody, Cart, CodeSent, OrderDetail, OrderSummary, Page, PaymentMethod, Placement, Product, Session,
+  Address, AddressBody, Banner, Cart, CategoryNode, CodeSent, OrderDetail, OrderSummary, Page, PaymentMethod, Placement, Product, Session,
 } from './shop.types';
 
 const V1 = '/web/v1';
@@ -30,6 +30,13 @@ export class ShopApi {
   }
   product(id: string): Observable<Product> {
     return this.http.get<Product>(`${V1}/products/${encodeURIComponent(id)}`);
+  }
+
+  categories(): Observable<{ items: CategoryNode[] }> {
+    return this.http.get<{ items: CategoryNode[] }>(`${V1}/categories/tree`);
+  }
+  banners(placement: string, locale: string): Observable<{ items: Banner[] }> {
+    return this.http.get<{ items: Banner[] }>(`${V1}/content/banners`, { params: { placement, locale } });
   }
 
   cart(): Observable<Cart> {

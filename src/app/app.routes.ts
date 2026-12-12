@@ -11,7 +11,12 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./core/layout/public-layout/public-layout.component').then(m => m.PublicLayoutComponent),
     children: [
-      { path: '', pathMatch: 'full', redirectTo: 'products' },
+      {
+        path: '',
+        pathMatch: 'full',
+        title: 'Home',
+        loadComponent: () => import('./features/home/home.page').then(m => m.HomePage),
+      },
       {
         path: 'products',
         title: 'Products',

@@ -1,46 +1,49 @@
-<header class="site-header" role="banner">
+<a class="skip" href="#main-content">{{ 'Skip to content' | t }}</a>
+<header class="site-header">
   <div class="header-inner">
-
-    <a routerLink="/" class="logo" [attr.aria-label]="'Emox home' | t">
-      <span class="logo-mark">e</span>
-      <span class="logo-text">emox</span>
+    <a routerLink="/" class="logo" [attr.aria-label]="'Sabai home' | t">
+      <span class="logo__mark" aria-hidden="true">S</span>
+      <span class="logo__text">{{ 'Sabai' | t }}</span>
     </a>
 
-    <nav class="header-nav" [attr.aria-label]="'Main' | t">
-      <a routerLink="/products" routerLinkActive="active" class="nav-link">{{ 'Products' | t }}</a>
-      @if (isLoggedIn()) {
-        <a routerLink="/orders" routerLinkActive="active" class="nav-link">{{ 'My orders' | t }}</a>
-      }
+    <nav class="nav" [attr.aria-label]="'Main' | t">
+      <a routerLink="/products" routerLinkActive="active" class="action">
+        <svg lucideMenu size="20" aria-hidden="true"></svg>{{ 'Categories' | t }}
+      </a>
     </nav>
 
-    <div class="header-actions">
-
+    <div class="actions">
       <button
-        class="action-icon-btn lang-btn"
+        class="action"
         type="button"
         [attr.lang]="i18n.lang() === 'en' ? 'ne' : 'en'"
         [attr.aria-label]="(i18n.lang() === 'en' ? 'Change language to Nepali' : 'Change language to English') | t"
-        [title]="(i18n.lang() === 'en' ? 'Change language to Nepali' : 'Change language to English') | t"
         (click)="i18n.toggle()"
       >
-        {{ i18n.lang() === 'en' ? 'नेपाली' : 'English' }}
+        <svg lucideGlobe size="22" class="only-phone" aria-hidden="true"></svg>
+        <span class="only-wide">{{ i18n.lang() === 'en' ? 'EN · नेपाली' : 'ने · English' }}</span>
       </button>
 
-      <a routerLink="/cart" class="action-icon-btn cart-btn" [attr.aria-label]="'Shopping cart' | t">
-        <svg lucideShoppingCart width="20" height="20"></svg>
+      @if (isLoggedIn()) {
+        <a routerLink="/orders" routerLinkActive="active" class="action only-wide">
+          <svg lucideUser size="20" aria-hidden="true"></svg>{{ 'My orders' | t }}
+        </a>
+        <button class="action" type="button" [attr.aria-label]="'Sign out' | t" (click)="logout()">
+          <svg lucideLogOut size="20" aria-hidden="true"></svg>
+        </button>
+      } @else {
+        <a routerLink="/login" class="action only-wide">
+          <svg lucideUser size="20" aria-hidden="true"></svg>{{ 'Sign in' | t }}
+        </a>
+      }
+
+      <a routerLink="/cart" class="action cart" [attr.aria-label]="'Shopping cart' | t">
+        <svg lucideShoppingCart size="22" aria-hidden="true"></svg>
+        <span class="only-wide">{{ 'Cart' | t }}</span>
         @if (cartCount() > 0) {
-          <span class="cart-badge">{{ cartCount() | num }}</span>
+          <span class="cart__badge">{{ cartCount() | num }}</span>
         }
       </a>
-
-      @if (!isLoggedIn()) {
-        <a routerLink="/login" class="sign-in-btn">{{ 'Sign In' | t }}</a>
-      } @else {
-        <button class="sign-in-btn" type="button" [attr.aria-label]="'Sign out' | t" (click)="logout()">
-          <svg lucideLogOut width="15" height="15"></svg>
-          <span class="btn-label">{{ 'Sign Out' | t }}</span>
-        </button>
-      }
     </div>
   </div>
 </header>

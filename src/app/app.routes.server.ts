@@ -5,6 +5,7 @@ import { RenderMode, ServerRoute } from '@angular/ssr';
  * browser: the server has no tokens, so it could only render an error.
  */
 export const serverRoutes: ServerRoute[] = [
+  { path: '', renderMode: RenderMode.Server },
   { path: 'products', renderMode: RenderMode.Server },
   { path: 'products/:id', renderMode: RenderMode.Server },
   { path: 'cart', renderMode: RenderMode.Client },
